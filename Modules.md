@@ -1,16 +1,14 @@
-# Modules
-
 Below you'll find the documentation of built-in modules.
 
-## browser
+# browser
 
-### `.browserOpen()`
+## `.browserOpen()`
 
 Starts a new instance of the browser. Doesn't open any particular URL, because that's the job of the setup module.
 
 The User-Agent will contain the string `frontend-testing-tools`.
 
-## setup
+# setup
 
 It splits the process of starting your app into two steps:
 
@@ -32,7 +30,7 @@ Then it loads the app without rendering anything yet (2), so that before any bus
 
 Please bear in mind you have to set up your app to be compatible with this approach. You'll find more information on how to do that below.
 
-### `.setupStart()`
+## `.setupStart()`
 
 Loads the address specified in the `APP_ROOT_URL` environmental variable in the browser window opened by the `.browserOpen` method.
 
@@ -53,29 +51,29 @@ if (!/frontend-testing-tools/.test(navigator.userAgent))
   window._testContinueRendering();
 ```
 
-### `.setupFinish()`
+## `.setupFinish()`
 
 You call this method after you've arranged the environemnt of your app to offer the stability of tests that you desire, for instance configured it to use a the mocked API (see `.eiUse()`) and fixed time (see `.timeMock()`).
 
 What it does is calling the `window._testContinueRendering()` function you've defined.
 
-## time
+# time
 
 If your app takes the current time into consideration, you may need to set the "current time" to a fixed value so that you can maintain a full control over your tests.
 
-### .timeMock(ISO)
+## .timeMock(ISO)
 
 Mocks the current time.
 
 An example: `.timeMock("2011-10-05T14:48:00.000Z")`
 
-## screenshot
+# screenshot
 
 Handles screenshot snapshot testing. Built on top of [the jest-image-snapshot extension from American Express](https://www.npmjs.com/package/jest-image-snapshot). It's been tweaked to provide a more productive balance of stability and performance.
 
 <!-- TODO: link the chapter on screenshots -->
 
-### `.screenshotTake(id)`
+## `.screenshotTake(id)`
 
 - `id` is the name of the screenshot to record/compare. It must be unique within one test, unless you want to deliberatery check if you're back to some previous visual state, of course. It doesn't have to be unique among many tests, as it is in a test-related directory anyway.
 
@@ -88,7 +86,7 @@ Here's a gist of how it may be used:
     .screenshotTake("added")
 ```
 
-## ei
+# ei
 
 <!-- TODO: link a chapter on EI -->
 
@@ -96,27 +94,27 @@ These are [Endpoint Imposter](https://endpoint-imposter.js.org/) utilities built
 
 More practical knowledge on this module can be found in other chapters of the documentation.
 
-### `.eiUse()`
+## `.eiUse()`
 
 Executes a function named `_testSetHttpApiUrl` in the context of the browser. The only argument it gets is the address of the API mock. From now on it expects the app to communicate with that mock instead of the original, real API.
 
-### `.eiRelease("someReleaseKey")`
+## `.eiRelease("someReleaseKey")`
 
 Instructs the mocked server to release a respond.
 You can find more information in [the Endpoint Imposter's documentation chapter on delaying HTTP responses](https://endpoint-imposter.js.org/doc.html#-generating-responses-delaying).
 
-### `.eiExpectOk("/someEndpoint")`
+## `.eiExpectOk("/someEndpoint")`
 
 Waits until that mocked method responds with an HTTP 200 code. It comes in handy when you want to wait for some state changes to take place on the mocked server side.
 
-## tl (Kent C. Dodds' Testing Library)
+# tl (Kent C. Dodds' Testing Library)
 
 Enables the use of the utilities from [Testing Library](https://testing-library.com/).
 It works closely with the container module.
 
 <!-- Link the container module -->
 
-### `.tlFindByRole`, `.tlFindByLabelText`, `.tlFindByPlaceholderText`, `.tlFindByText`, `.tlFindByDisplayName`, `.tlFindByAltText`, `.tlFindByTitle`, `.tlFindByTestId`
+## `.tlFindByRole`, `.tlFindByLabelText`, `.tlFindByPlaceholderText`, `.tlFindByText`, `.tlFindByDisplayName`, `.tlFindByAltText`, `.tlFindByTitle`, `.tlFindByTestId`
 
 These methods allow you to use the "find" type of queries from Testing Library. Every single of these methods has the following signature:
 
@@ -150,7 +148,7 @@ Examples:
 
 ```
 
-### `.tlSetContainerByRole`, `.tlSetContainerByLabelText`, `.tlSetContainerByPlaceholderText`, `.tlSetContainerByText`, `.tlSetContainerByDisplayName`, `.tlSetContainerByAltText`, `.tlSetContainerByTitle`, `.tlSetContainerByTestId`
+## `.tlSetContainerByRole`, `.tlSetContainerByLabelText`, `.tlSetContainerByPlaceholderText`, `.tlSetContainerByText`, `.tlSetContainerByDisplayName`, `.tlSetContainerByAltText`, `.tlSetContainerByTitle`, `.tlSetContainerByTestId`
 
 These are little handy utilities that join the forces of Testing Library and the container module.
 Each of these methods takes one extra parameter in front of the other parameters. The other parameters are exactly what the corresponding `tlFindBy` methods accept.
@@ -161,17 +159,17 @@ An example:
 .tlSetContainerByTestId("form", "myForm")
 ```
 
-## pause
+# pause
 
-### `.pauseTest()`
+## `.pauseTest()`
 
 It pauses the execution of the test scenario and waits for user input.
 
 It's meant to make developing and debugging tests easier and **should not be present in finished tests**, as it'd be cumbersome for other developers who would be asked to press "Return" every time they'd run that test scenario.
 
-## playground
+# playground
 
-### `.playgroundExec(fn)`
+## `.playgroundExec(fn)`
 
 Executes the given function and proceeds with the test scneario.
 
@@ -191,27 +189,27 @@ Here's how you can use it to test some ideas out:
 
 <!--  TODO: link a chapter on building your own modules  -->
 
-## container
+# container
 
 This tiny module is responsible for naming and fetching DOM elements which may be later used to narrow down the scope of some query functions.
 
-### `.containerSet(name, setter)`
+## `.containerSet(name, setter)`
 
 - `name` is the name under which this container will be made available for `.containerGet`
 - `setter` is a function that returns a Selenium's `WebElement`
 
 The `this` of `setter` is bound to the context in which it's being executed, what means that you can execute other methods such as `tlFindByText` inside of it.
 
-### `.containerGet(name)`
+## `.containerGet(name)`
 
 - `name` is the name that was used when calling the `containerSet` method
 
 It returns a `WebElement` and thus it's not chainable.
 
-## teardown
+# teardown
 
 If you need to somehow clean up after one of your test steps, this module allows you to do exactly that.
 
-### `.teardownRegister(fn)`
+## `.teardownRegister(fn)`
 
 Pass this method a function and it'll be executed after the entire test case is executed.
