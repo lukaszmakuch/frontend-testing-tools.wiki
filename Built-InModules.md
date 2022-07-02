@@ -122,41 +122,42 @@ These methods allow you to use the "find" type of queries from Testing Library. 
 (ContainerName?, TextMatch, Options?, Callback)
 ```
 
-- `ContainerName` is an optional name of the container within which the search should take place. The container must be named before it can be used. To name a container, use the container module or one of the modules that use it and expose a more friendly API.
+- `ContainerName` is an optional name of the container within which the search should take place. The container must be named before it can be used. To name a container, use the container module.
 - `TextMatch` is either a string or a RegExp that represents what we're looking for, like "button" or "Add".
 - `Options?` is an optional object containing the various options accepted by the query you're using.
 - `Callback` is a function that's passed a single argument: the found `WebElement`.
+
+It returns the found Selenium's WebElement (wrapped in an array, so that you can chain it).
 
 Examples:
 
 ```
 .tlFindByText("add", e => e.click())
+```
 
+```
+.tlFindByText("add")
+.playgroundExec((foundElement) => console.log(foundElement))
+```
+
+```
 .tlFindByText(/ad{2,10}s?/i, e => e.click())
+```
 
+```
 .tlFindByRole(
   "button",
   {name: "add"},
   e => e.click()
 )
+```
 
+```
 .tlFindByPlaceholderText(
   "mainForm",
   "name",
   input => input.sendKeys("John")
 )
-
-```
-
-## `.tlSetContainerByRole`, `.tlSetContainerByLabelText`, `.tlSetContainerByPlaceholderText`, `.tlSetContainerByText`, `.tlSetContainerByDisplayName`, `.tlSetContainerByAltText`, `.tlSetContainerByTitle`, `.tlSetContainerByTestId`
-
-These are little handy utilities that join the forces of Testing Library and the container module.
-Each of these methods takes one extra parameter in front of the other parameters. The other parameters are exactly what the corresponding `tlFindBy` methods accept.
-
-An example:
-
-```
-.tlSetContainerByTestId("form", "myForm")
 ```
 
 # pause
@@ -173,19 +174,21 @@ It's meant to make developing and debugging tests easier and **should not be pre
 
 Executes the given function and proceeds with the test scneario.
 
-It comes in handy when you want to quickly test some ideas regarding selectors or actions, but **it should not be present in finished tests**.
+It comes in handy when you want to quickly test some ideas regarding selectors or actions, but **it should not be present in production-quality tests**.
 
 Simply use it to experiment with some ideas and then extract them into your own module.
 
 Here's how you can use it to test some ideas out:
 
 ```js
-    .playgroundExec(async function () {
+    .playgroundExec(async function (...args) {
       console.log({
         fetched: await testCtx[0].tlFindByText("form", /a(D{2,3})/i),
       });
     })
 ```
+
+The function will receive the arguments passed to `playgroundExec` by the previous method.
 
 <!--  TODO: link a chapter on building your own modules  -->
 
@@ -193,18 +196,29 @@ Here's how you can use it to test some ideas out:
 
 This tiny module is responsible for naming and fetching DOM elements which may be later used to narrow down the scope of some query functions.
 
-## `.containerSet(name, setter)`
+## `.containerSet(WebElement, name)`
 
 - `name` is the name under which this container will be made available for `.containerGet`
-- `setter` is a function that returns a Selenium's `WebElement`
+- `WebElement` is a Selenium's WebElement
 
-The `this` of `setter` is bound to the context in which it's being executed, what means that you can execute other methods such as `tlFindByText` inside of it.
+Most probably you want to precede it with a method that fetches some `WebElement`, such as `.tlFindByText`, so that you can chain it.
+
+With chaining:
+
+```js
+.tlFindByText("Contact Form")
+.containerSet("form")
+```
+
+Without chaining:
+
+```js
+.containerSet((await testCtx[0].tlFindByText("Contact Form"))[0], "form")
+```
 
 ## `.containerGet(name)`
 
 - `name` is the name that was used when calling the `containerSet` method
-
-It returns a `WebElement` and thus it's not chainable.
 
 # teardown
 
