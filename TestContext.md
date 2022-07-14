@@ -36,7 +36,7 @@ const c3 = testCtx[2];
 Contexts focus on sharing variables between different modules and chaining asynchronous methods. That's why you can write something like this:
 
 ```js
-testCtx[0]
+const result = testCtx[0]
   .tlFindByTestId("myForm")
   .containerSet("form")
   .tlFindByText("form", "add", (button) => button.click())
@@ -50,9 +50,11 @@ It returns a Promise and handles for you all the necessary waiting for:
 3. Finding and clicking "add" within that "form"
 4. Recording/comparing the screenshot named "added"
 
+The result will always be a Promise, even if none of the methods was asynchronous. It'll resolve to the value returned by the last method (which is `screenshotTake` in this case).
+
 Most of the time one context will be sufficient, but you can use as many contexts in one test case as you want. One of the use cases for this would be to control multiple browser windows at once.
 
-## Installing modules
+# Installing modules
 
 If you have a module you'd like to install, do it like this:
 

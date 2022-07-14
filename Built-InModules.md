@@ -69,7 +69,7 @@ An example: `.timeMock("2011-10-05T14:48:00.000Z")`
 
 # screenshot
 
-Handles screenshot snapshot testing. Built on top of [the jest-image-snapshot extension from American Express](https://www.npmjs.com/package/jest-image-snapshot). It's been tweaked to provide a more productive balance of stability and performance.
+Handles screenshot snapshot testing. Built on top of [the jest-image-snapshot extension from American Express](https://www.npmjs.com/package/jest-image-snapshot). It's been fine-tuned to provide a more productive balance of stability and performance.
 
 <!-- TODO: link the chapter on screenshots -->
 
@@ -82,7 +82,6 @@ Here's a gist of how it may be used:
 ```js
     .screenshotTake("adding")
     .eiRelease("adding")
-    .eiRelease("items")
     .screenshotTake("added")
 ```
 
