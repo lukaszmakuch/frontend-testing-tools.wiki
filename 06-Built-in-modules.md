@@ -71,7 +71,7 @@ An example: `.timeMock("2011-10-05T14:48:00.000Z")`
 
 Handles screenshot snapshot testing. Built on top of [the jest-image-snapshot extension from American Express](https://www.npmjs.com/package/jest-image-snapshot). It's been fine-tuned to provide a more productive balance of stability and performance.
 
-<!-- TODO: link the chapter on screenshots -->
+Check [the defaultConfig.js file](https://github.com/lukaszmakuch/frontend-testing-tools/blob/main/src/defaultConfig.js) for ways to record screenshots of any size, regardless the size of your browser window.
 
 ## `.screenshotTake(id)`
 
@@ -184,6 +184,39 @@ Examples:
   input => input.sendKeys("John")
 )
 ```
+
+# config
+
+As you might have already seen, this package may be configured by adding a new entry to the `package.json` file, just like that:
+
+```json
+{
+  "name": "your-project",
+  "frontend-testing-tools": {
+    "browser": {
+      "default": {
+        "width": 400,
+        "height": 600
+      }
+    }
+  }
+}
+```
+
+Maybe you'll never have the need to define any overrides at all. Sometimes placing some values in `package.json` will be all what you'll need. But there'll be times when you'll be developing your own configurable modules or fine-tuning the behavior of the existing ones during runtime. Then you'll want to use this `config` module.
+
+## `.configRead()`
+
+Call this method to get the entire config.
+It's populated with the default values from [the defaultConfig.js file](https://github.com/lukaszmakuch/frontend-testing-tools/blob/main/src/defaultConfig.js).
+Then it's overriden by what's specified under the `frontend-testing-tools` key in the `package.json` file.
+Finally, every time you call it, you get the most recent version of it with all the runtime-based overrides caused by calling the `.configOverride` method.
+
+## `.configOverride(path, newValue)`
+
+Overrides some path in the config. It has effect for the rest of the test. It doesn't change the `package.json` file. The change lives in memory and is visible only for the very test case that called `.configOverride`.
+
+The `path` is exactly what [the `set` function from Lodash](https://lodash.com/docs/4.17.15#set) accepts.
 
 # pause
 

@@ -95,9 +95,9 @@ You can specify project-relevant options in the package.json file:
 }
 ```
 
-A complete list of available parameters, their descriptions and default values can be found in the [src/defaultConfig.js](./src/defaultConfig.js) file.
+A complete list of available parameters, their descriptions and default values can be found in [the defaultConfig.js file](https://github.com/lukaszmakuch/frontend-testing-tools/blob/main/src/defaultConfig.js).
 
-<!-- TODO: check this link -->
+You can also override these values for each test case through the config module.
 
 ## Environmental variables
 
