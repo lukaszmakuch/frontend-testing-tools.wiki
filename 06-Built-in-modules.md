@@ -85,6 +85,32 @@ Here's a gist of how it may be used:
     .screenshotTake("added")
 ```
 
+# input
+
+When it comes to performing complex UI interactions, you'll most probably want to use [Selenium's Actions](https://www.selenium.dev/selenium/docs/api/javascript/module/selenium-webdriver/lib/input_exports_Actions.html) and encapsulate all that code in your own project-specific module.
+
+But works is not always complex, and that's why there's a built-in module that allows you to easily type characters into text fields.
+
+## `.inputClear(WebElement)
+
+Clears a text field.
+
+- `WebElement` is a Selenium's WebElement representing a DOM input element
+
+## `.type(WebElement, text)
+
+Replaces the current content of the given text field.
+
+- `WebElement` is a Selenium's WebElement representing a DOM input element
+- `text` is what'll be the new content
+
+## `.typeMore(WebElement, text)
+
+Types something more, adding to what's already in the given text field.
+
+- `WebElement` is a Selenium's WebElement representing a DOM input element
+- `text` is what'll be typed
+
 # ei
 
 <!-- TODO: link a chapter on EI -->
