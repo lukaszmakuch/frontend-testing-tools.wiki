@@ -97,14 +97,14 @@ Clears a text field.
 
 - `WebElement` is a Selenium's WebElement representing a DOM input element
 
-## `.type(WebElement, text)
+## `.inputType(WebElement, text)
 
 Replaces the current content of the given text field.
 
 - `WebElement` is a Selenium's WebElement representing a DOM input element
 - `text` is what'll be the new content
 
-## `.typeMore(WebElement, text)
+## `.inputTypeMore(WebElement, text)
 
 Types something more, adding to what's already in the given text field.
 
