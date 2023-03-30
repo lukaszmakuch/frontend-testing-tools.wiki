@@ -5,7 +5,7 @@ Frontend testing tools are written in [Node.js](https://nodejs.org/) and distrib
 This is how you install frontend testing tools and most of its peer dependencies:
 
 ```
-npm i frontend-testing-tools jest endpoint-imposter
+npm i frontend-testing-tools jest endpoint-imposter chromedriver
 ```
 
 It requires the following pieces of software to be installed:
