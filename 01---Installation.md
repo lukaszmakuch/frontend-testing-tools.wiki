@@ -85,14 +85,16 @@ Then don't forget to instruct Jest to use this config file as described below.
 You can specify project-relevant options in the package.json file:
 
 ```json
-"frontend-testing-tools": {
-  "browser": {
-    "default": {
-      "width": 1024,
-      "height": 700
+  "frontend-testing-tools": {
+    "screenshot": {
+      "deviceMetrics": {
+        "width": 1024,
+        "height": 576,
+        "deviceScaleFactor": 2,
+        "mobile": false
+      }
     }
   }
-}
 ```
 
 A complete list of available parameters, their descriptions and default values can be found in [the defaultConfig.js file](https://github.com/lukaszmakuch/frontend-testing-tools/blob/main/src/defaultConfig.js).
